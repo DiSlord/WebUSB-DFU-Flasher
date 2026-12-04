@@ -581,7 +581,7 @@ class dfuDevice {
     for (let i = 1; i < parts.length - 1; i += 2) {
       let address = parseInt(parts[i], 16);
       if (isNaN(address)) continue;
-      const sectors = parts[i + 1].split(',').map(s => s.trim());
+      const sectors = parts[i + 1].split(',').map(s => s.replace(/\0+$/, '').trim());
       for (const sec of sectors) {
         const m = sec.match(/^(\d+)\s*\*\s*(\d+)\s*([KM]?)\s*([a-g])$/i);
         if (!m) continue;
